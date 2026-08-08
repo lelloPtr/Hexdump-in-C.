@@ -1,6 +1,20 @@
 /*this is my version of hexdump, following the ideas of the great antirez(i'm watching his playlist on c).
 size_t po is the print offset that helps to print the line enclosed the | |, as the hexdump in unix.
 as regards the variable pad, it helps to padding when the lenght is multiple of the costant "HEXSUMP_CHARS_PER_LINE".*/
+#include <stdio.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <ctype.h>
+#define HEXDUMP_CHARS_PER_LINE 16
+#define HEXDUMP_CHARS_PER_BYTE 8
+
+size_t a = 0; //global variable useful to keep track fo the offsets, incremented by the print_os of 16 so it will print the next hex offset.
+void print_os(void){
+        printf("%08zX  ",a);
+        a+=16;
+
+}
+
 void hexdump(void *p,size_t len){
         unsigned char *byte = p;
         size_t po = 0;
